@@ -50,12 +50,11 @@ def data_service_handler():
     tenant = tenant_handler.tenant()
     handler = tenant_handler.handler('data', 'data', tenant)
     if handler is None:
-        config_handler = RuntimeConfig("data", app.logger)
+        config_handler = RuntimeConfig("data", app.logger, 'qwc-data-service.json')
         config = config_handler.tenant_config(tenant)
         handler = tenant_handler.register_handler(
             'data', tenant, DataService(tenant, app.logger, config))
     return handler
-
 
 def verify_captcha(identity, captcha_response):
     """ Validate a captcha response."""
@@ -63,9 +62,9 @@ def verify_captcha(identity, captcha_response):
     if identity:
         return True
     tenant = tenant_handler.tenant()
-    config_handler = RuntimeConfig("data", app.logger)
+    config_handler = RuntimeConfig("data", app.logger, 'qwc-data-service.json')
     config = config_handler.tenant_config(tenant)
-    site_key = config.get("recaptcha_site_secret_key", "")
+    site_key = config.get("recaptcha_site_secret_key")
     if not site_key:
         app.logger.info(
             "recaptcha_site_secret_key is not set, skipping verification"
@@ -876,6 +875,33 @@ class DatasetKeyValues(Resource):
             )
         return ret
 
+
+""" service info endpoint """
+@api.route("/service_info")
+class ServiceInfo(Resource):
+    def get(self):
+        return jsonify({
+            "name": "data"
+        })
+
+""" schema endpoint """
+@api.route("/schema.json")
+class ConfigSchema(Resource):
+    def get(self):
+        with open(RuntimeConfig.schema_path('qwc-data-service.json')) as fh:
+            return jsonify(json.load(fh))
+
+""" config validation endpoint """
+@api.route("/validate_config")
+class ValidateConfig(Resource):
+    @api.expect((fields.Raw(), "JSON service config"))
+    def post(self):
+        handler = RuntimeConfig("data", app.logger, 'qwc-data-service.json')
+        config = request.get_json()
+        if config is None:
+            return jsonify({"errors": "Invalid or missing JSON payload"}), 400
+
+        return jsonify(handler.validate(config))
 
 """ readyness probe endpoint """
 @app.route("/ready", methods=['GET'])

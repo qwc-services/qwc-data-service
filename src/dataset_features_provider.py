@@ -40,7 +40,7 @@ class DatasetFeaturesProvider:
             # fallback to GeoDB for read actions
             self.db_write = self.db_read
 
-        self.datasource_filter = config.get('datasource_filter', None)
+        self.datasource_filter = config.get('datasource_filter')
         self.db_engine = db_engine
         self.logger = logger
         self.translator = translator

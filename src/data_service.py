@@ -30,7 +30,7 @@ class DataService:
         self.config = config
         self.resources = self.load_resources()
         self.permissions_handler = PermissionsReader(tenant, logger)
-        self.attachments_service = AttachmentsService(tenant, logger)
+        self.attachments_service = AttachmentsService(tenant, logger, config)
         self.db_engine = DatabaseEngine()
 
     def index(
@@ -254,7 +254,7 @@ class DataService:
             return self.error_response(translator.tr("error.feature_commit_failed"), save_errors)
 
         # Cleanup previous attachments
-        upload_user_field_suffix = self.config.get("upload_user_field_suffix", None)
+        upload_user_field_suffix = self.config.get("upload_user_field_suffix")
         show_result = self.show(identity, translator, dataset, id, None)
         for key, value in show_result.get('feature', {}).get('properties', {}).items():
             if isinstance(value, str) and value.startswith("attachment://") and feature["properties"][key] != value:
@@ -566,8 +566,8 @@ class DataService:
             "geometry_column": geometry.get('geometry_column'),
             "geometry_type": geometry.get('geometry_type'),
             "srid": geometry.get('srid'),
-            "max_feature_limit": self.config.get('max_feature_limit', None),
-            "allow_null_geometry": geometry.get('allow_null', self.config.get('geometry_default_allow_null', False)),
+            "max_feature_limit": self.config.get('max_feature_limit'),
+            "allow_null_geometry": geometry.get('allow_null', self.config.get('geometry_default_allow_null')),
             "writable": writable,
             "creatable": creatable,
             "readable": readable,
@@ -609,7 +609,7 @@ class DataService:
         :param str|obj identity: User identity
         :param dict saved_attachments: Saved attachments
         """
-        upload_user_field_suffix = self.config.get("upload_user_field_suffix", None)
+        upload_user_field_suffix = self.config.get("upload_user_field_suffix")
 
         for key in files:
             filedata = files[key]
@@ -661,9 +661,9 @@ class DataService:
         :param dict feature: Feature object
         :param str|obj identity: User identity
         """
-        create_user_field = self.config.get("create_user_field", None)
-        create_timestamp_field = self.config.get("create_timestamp_field", None)
-        write_utc_timestamps = self.config.get("write_utc_timestamps", False)
+        create_user_field = self.config.get("create_user_field")
+        create_timestamp_field = self.config.get("create_timestamp_field")
+        write_utc_timestamps = self.config.get("write_utc_timestamps")
 
         if create_user_field:
             feature["properties"][create_user_field] = get_username(identity)
@@ -683,9 +683,9 @@ class DataService:
         :param dict feature: Feature object
         :param str|obj identity: User identity
         """
-        edit_user_field = self.config.get("edit_user_field", None)
-        edit_timestamp_field = self.config.get("edit_timestamp_field", None)
-        write_utc_timestamps = self.config.get("write_utc_timestamps", False)
+        edit_user_field = self.config.get("edit_user_field")
+        edit_timestamp_field = self.config.get("edit_timestamp_field")
+        write_utc_timestamps = self.config.get("write_utc_timestamps")
 
         if edit_user_field:
             feature["properties"][edit_user_field] = get_username(identity)

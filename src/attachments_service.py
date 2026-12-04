@@ -2,7 +2,6 @@ import os
 import random
 import string
 
-from qwc_services_core.runtime_config import RuntimeConfig
 from werkzeug.utils import secure_filename
 
 from clamav import scan_file
@@ -14,36 +13,29 @@ class AttachmentsService:
     Store attachment files for dataset features.
     """
 
-    def __init__(self, tenant, logger):
+    def __init__(self, tenant, logger, config):
         """Constructor
 
         :param str tenant: Tenant
         :param Logger logger: Application logger
+        :param config RuntimeConfig: Runtime config
         """
         self.tenant = tenant
         self.logger = logger
 
-        config_handler = RuntimeConfig("data", self.logger)
-        config = config_handler.tenant_config(self.tenant)
+        self.attachments_base_dir = os.path.realpath(config.get('attachments_base_dir'))
+        self.max_file_size = int(config.get('max_attachment_file_size'))
+        self.allowed_extensions = [ext for ext in config.get('allowed_attachment_extensions').split(",") if ext]
 
-        self.attachments_base_dir = os.path.realpath(
-            config.get('attachments_base_dir', '/tmp/qwc_attachments/'))
-        self.max_file_size = int(config.get(
-            'max_attachment_file_size', 10 * 1024 * 1024
-        ))
-        self.allowed_extensions = list(filter(lambda x: x, config.get(
-            'allowed_attachment_extensions', '').split(",")))
+        self.max_file_size_per_dataset = config.get('max_attachment_file_size_per_dataset')
+        self.allowed_extensions_per_dataset = config.get('allowed_extensions_per_dataset')
+        self.attachments_namespace_dir = config.get('attachments_namespace_dir')
+        self.attachment_store_pattern = config.get('attachment_store_pattern')
 
-        self.max_file_size_per_dataset = config.get(
-            'max_attachment_file_size_per_dataset', {}
-        )
-        self.allowed_extensions_per_dataset = config.get(
-            'allowed_extensions_per_dataset', {}
-        )
-        self.attachments_namespace_dir = config.get('attachments_namespace_dir', "{tenant}/{map}.{dataset}")
-        self.attachment_store_pattern = config.get('attachment_store_pattern', "{random}/{filename}")
         for dataset in self.allowed_extensions_per_dataset:
-            self.allowed_extensions_per_dataset[dataset] = self.allowed_extensions_per_dataset[dataset].split(",")
+            self.allowed_extensions_per_dataset[dataset] = [
+                ext for ext in self.allowed_extensions_per_dataset[dataset].split(",") if ext
+        ]
 
         self.clamav = config.get('clamd_host')
 

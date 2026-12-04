@@ -286,6 +286,7 @@ jsonschema==4.25.1 \
     # via
     #   flask-restx
     #   qwc-data-service
+    #   qwc-services-core
 jsonschema-specifications==2025.9.1 \
     --hash=sha256:98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe \
     --hash=sha256:b540987f239e745613c7a9176f3edb72b832a4ac465cf02712288397832b5e8d
@@ -444,9 +445,9 @@ pyjwt==2.15.1 \
     --hash=sha256:42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193 \
     --hash=sha256:4f259e80cdfb6b3fc18a7de51fd1ef9ec79652f25019bae68975ca2468a34df8
     # via flask-jwt-extended
-qwc-services-core==1.7.1 \
-    --hash=sha256:a356220f7c1eaca80a64cfa837a3cdd41d99d6ee1fe3e3a69511b182687db7f0 \
-    --hash=sha256:c01b0d25770e6f34006a56b70784eaeef4d724f2d77252b2ac4b213c6f97a364
+qwc-services-core==1.8.0 \
+    --hash=sha256:553c0947c2a1836b09e9378b01bbf202f375fb25c799ac9ef256aa4a47607bb8 \
+    --hash=sha256:69df9fe9e81911297e4c7d7f6c637915dbc3a842b69ed05453fe6c9bb4a8487e
     # via qwc-data-service
 referencing==0.37.0 \
     --hash=sha256:381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231 \

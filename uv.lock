@@ -616,7 +616,7 @@ requires-dist = [
     { name = "flask-restx", specifier = "~=1.3.0" },
     { name = "jsonschema", specifier = "~=4.25.0" },
     { name = "psycopg2", specifier = "~=2.9.9" },
-    { name = "qwc-services-core", specifier = "~=1.7.0" },
+    { name = "qwc-services-core", specifier = "~=1.8.0" },
     { name = "requests", specifier = "~=2.33.0" },
     { name = "sqlalchemy", specifier = "~=2.0.29" },
     { name = "werkzeug", specifier = "~=3.1.4" },
@@ -627,11 +627,14 @@ dev = [{ name = "python-dotenv", specifier = ">=1.0.1" }]
 
 [[package]]
 name = "qwc-services-core"
-version = "1.7.1"
+version = "1.8.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/5f/bb/7f91a2d547343ecd47dc35faf8fabf1be17ec8d442b00615494ade5a0350/qwc_services_core-1.7.1.tar.gz", hash = "sha256:a356220f7c1eaca80a64cfa837a3cdd41d99d6ee1fe3e3a69511b182687db7f0", size = 18470, upload-time = "2026-08-23T18:27:46.901Z" }
+dependencies = [
+    { name = "jsonschema" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/9c/7e/139b6fcee97f36d9ed5eb86457859f6eacf7411086e9f82c15c41fe31035/qwc_services_core-1.8.0.tar.gz", hash = "sha256:69df9fe9e81911297e4c7d7f6c637915dbc3a842b69ed05453fe6c9bb4a8487e", size = 19449, upload-time = "2026-12-04T15:34:10.948Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/25/65/03a57ff4395fc4225d80e29a7dcb7b923dc0be633b07286a1af7ad716c38/qwc_services_core-1.7.1-py3-none-any.whl", hash = "sha256:c01b0d25770e6f34006a56b70784eaeef4d724f2d77252b2ac4b213c6f97a364", size = 18981, upload-time = "2026-08-23T18:27:46.033Z" },
+    { url = "https://files.pythonhosted.org/packages/dc/92/dabc1d90bc44149a6a36f237c29bec3a3d515e99705c3a5530d018d41918/qwc_services_core-1.8.0-py3-none-any.whl", hash = "sha256:553c0947c2a1836b09e9378b01bbf202f375fb25c799ac9ef256aa4a47607bb8", size = 19697, upload-time = "2026-12-04T15:34:09.988Z" },
 ]
 
 [[package]]

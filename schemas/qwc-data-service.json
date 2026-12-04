@@ -21,71 +21,107 @@
       "type": "object",
       "properties": {
         "allowed_attachment_extensions": {
-          "description": "Comma separated list of allowed attachment file extensions, i.e. '.png,.jpg'. If empty, all extensions are allowed. Default: `` (empty).",
+          "description": "Comma separated list of allowed attachment file extensions, i.e. '.png,.jpg'. If empty, all extensions are allowed.",
+          "default": "",
           "type": "string"
         },
         "allowed_extensions_per_dataset": {
           "description": "Loopup of allowed attachment file extensions per dataset, values as comma separated list, i.e. '.png,.jpg'",
-          "type": "object"
+          "default": {},
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
         },
         "attachments_base_dir": {
-          "description": "Base dir where attachments are stored",
+          "description": "Base dir where attachments are stored.",
+          "default": "/attachments/",
           "type": "string"
         },
         "attachments_namespace_dir": {
-          "description": "The namespace dir, below `attachments_base_dir`. You can use {tenant}, {map}, {dataset}. Default is '{tenant}/{map}.{dataset}'",
+          "description": "The namespace dir, below `attachments_base_dir`. You can use {tenant}, {map}, {dataset}.",
+          "default": "{tenant}/{map}.{dataset}",
           "type": "string"
+        },
+        "attachments_storage_root": {
+          "description": "The root directory below which to store attachments. If set, a folder selection widget is displayed in the client when uploading files to choose the file destination.",
+          "default": null,
+          "type": "string"
+        },
+        "attachments_storage_root_per_dataset": {
+          "description": "The root directory below which to store attachments, per dataset. If set, a folder selection widget is displayed in the client when uploading files to choose the file destination.",
+          "default": {},
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
         },
         "attachment_store_pattern": {
-          "description": "The path pattern to use when saving attachments to disk. You can use {random}, {filename}, {ext} and {<field>}, where field refers to the value of the field <field> of the committed feature. Default is '{random}/{filename}'",
-          "type": "string"
-        },
-        "create_user_field": {
-          "description": "If specified, the username of the user who created a record with be logged to the <create_user_field> field of the record.",
-          "type": "string"
-        },
-        "create_timestamp_field": {
-          "description": "If specified, the timestamp of the creation of the record will be logged to the <create_timestamp_field> field of the record.",
+          "description": "The path pattern to use when saving attachments to disk. You can use {random}, {filename}, {ext} and {<field>}, where field refers to the value of the field <field> of the committed feature.",
+          "default": "{random}/{filename}",
           "type": "string"
         },
         "clamd_host": {
           "description": "Hostname of ClamD server listening on TCP port 3310. If set, uploaded files are checked by ClamAV",
+          "default": null,
+          "type": "string"
+        },
+        "create_user_field": {
+          "description": "If specified, the username of the user who created a record with be logged to the <create_user_field> field of the record.",
+          "default": null,
+          "type": "string"
+        },
+        "create_timestamp_field": {
+          "description": "If specified, the timestamp of the creation of the record will be logged to the <create_timestamp_field> field of the record.",
+          "default": null,
           "type": "string"
         },
         "edit_timestamp_field": {
           "description": "If specified, the timestamp of the last mutation to a record will be logged to the <edit_timestamp_field> field of the record.",
+          "default": null,
           "type": "string"
         },
         "edit_user_field": {
           "description": "If specified, the username of the last user who performed a mutation to a record with be logged to the <edit_user_field> field of the record.",
+          "default": null,
           "type": "string"
         },
         "geometry_default_allow_null": {
           "description": "Whether to allow null geometries by default",
+          "default": false,
           "type": "boolean"
         },
         "max_attachment_file_size": {
-          "description": "Maximum attachment file size in bytes. Default is `10485760` (10 MB).",
+          "description": "Maximum attachment file size in bytes.",
+          "default": 10485760,
           "type": "number"
         },
         "max_attachment_file_size_per_dataset": {
           "description": "Lookup of maximum attachment file size in bytes per dataset.",
-          "type": "object"
+          "default": {},
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
         },
         "max_feature_limit": {
-          "description": "The maximum number of features to return when querying a dataset, unless the `limit` query parameter sets a lower limit. Default is `null` (no limit)`.",
+          "description": "The maximum number of features to return when querying a dataset, unless the `limit` query parameter sets a lower limit.",
+          "default": null,
           "type": "number"
         },
         "recaptcha_site_secret_key": {
           "description": "Captcha site secret key. Set to enable ReCAPTCHA verification for public users",
+          "default": null,
           "type": "string"
         },
         "upload_user_field_suffix": {
           "description": "Field suffix where to log the username who last changed an upload field, i.e. <fieldname>__<suffix> for the field <fieldname>. If empty, username is not logged.",
+          "default": null,
           "type": "string"
         },
         "write_utc_timestamps": {
-          "description": "Whether to write the create/edit timestamps in UTC, as opposed to local time. Default: `false`",
+          "description": "Whether to write the create/edit timestamps in UTC, as opposed to local time.",
+          "default": false,
           "type": "boolean"
         }
       },
