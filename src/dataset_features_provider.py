@@ -128,7 +128,7 @@ class DatasetFeaturesProvider:
             if bbox is not None:
                 # bbox filter
                 bbox_geom_sql = self.transform_geom_sql(
-                    f"ST_SetSRID('BOX3D(:minx :miny, :maxx :maxy)'::box3d, {srid})", srid, self.srid
+                    f"ST_MakeEnvelope(:minx, :miny, :maxx, :maxy, {srid})", srid, self.srid
                 )
                 where_clauses.append(f"ST_Intersects({geom_column}, {bbox_geom_sql})")
                 params.update({
