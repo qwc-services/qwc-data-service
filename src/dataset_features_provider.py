@@ -494,7 +494,7 @@ class DatasetFeaturesProvider:
             "=", "!=", "<>", "<", ">", "<=", ">=",
             "~", "LIKE", "ILIKE",
             "IS", "IS NOT",
-            "HAS", "HAS NOT", "IN"
+            "HAS", "HAS NOT", "IN", "~IN"
         ]
         VALUE_TYPES = [int, float, str, type(None), bool]
 
@@ -560,7 +560,7 @@ class DatasetFeaturesProvider:
 
                     # value
                     value = entry[2]
-                    if op == "IN":
+                    if op == "IN" or op == "~IN":
                         if not isinstance(value, list):
                             errors.append(self.translator.tr("filter.invalid_value_type") % entry)
                             return
@@ -617,6 +617,8 @@ class DatasetFeaturesProvider:
                     elif op == "IN":
                         # e.g. "field" = ANY(:v0)
                         sql.append(f'{column_name} = ANY(:v{idx})')
+                    elif op == "~IN":
+                        sql.append(f"{column_name} ILIKE ANY( SELECT '%' || item || '%' FROM UNNEST(CAST(:v{idx} AS text[])) AS item)")
                     else:
                         # e.g. '"field" >= :v0'
                         sql.append(f'{column_name} {op} :v{idx}')

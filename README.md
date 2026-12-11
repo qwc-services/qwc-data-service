@@ -168,7 +168,7 @@ This expression is a serialized JSON array of the format:
 * `name` is the attribute column name. If `name` begins with `?`, the filter is only applied if the column name exists.
 * `op` can be one of
 
-        "=", "!=", "<>", "<", ">", "<=", ">=", "~", "LIKE", "ILIKE", "IS", "IS NOT", "HAS", "HAS NOT", "IN"
+        "=", "!=", "<>", "<", ">", "<=", ">=", "~", "LIKE", "ILIKE", "IS", "IS NOT", "HAS", "HAS NOT", "IN", "~IN"
 
     The operators are applied on the original database types.
 
@@ -176,7 +176,9 @@ This expression is a serialized JSON array of the format:
     
     The `HAS` and `HAS NOT` operators is used to check if an array field contains / does not contain a value.
     
-    The `IN` operators is used to check if a field value is part of the specified array value.
+    The `IN` operator is used to check if a field value is part of the specified array value (exact match).
+
+    The `~IN` operator is used to check if a field value matches one of the values in the specified array (ILIKE match). For each array value, `<field> ILIKE %<value>%` is tested.
 
     If value is `null`, the operator should be `IS` or `IS NOT`.
 
