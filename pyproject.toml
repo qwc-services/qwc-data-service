@@ -1,6 +1,6 @@
 [project]
 name = "qwc-data-service"
-version = "v2026.12.06"
+version = "v2026.12.10"
 description = "QWC Data Service"
 readme = "README.md"
 requires-python = ">=3.11"
