@@ -583,15 +583,24 @@ class DatasetFeaturesProvider:
 
                     int_types = ['bigint', 'integer', 'smallint']
                     float_types = ['double precision', 'numeric', 'real']
+                    text_types = ['text', 'character varying', 'character']
+                    data_type = self.fields[column_name].get("data_type")
+                    # pattern matching operators compare against the text
+                    # representation of the column, so the value must not be
+                    # cast to the column type (e.g. int("%6%") fails)
+                    text_match = op in ["LIKE", "ILIKE", "~IN"]
                     if value is None:
                         pass
-                    elif self.fields[column_name].get("data_type") in int_types:
+                    elif text_match:
+                        if not isinstance(value, list):
+                            value = str(value)
+                    elif data_type in int_types:
                         try:
                             value = list(map(int, value)) if isinstance(value, list) else int(value)
                         except Exception:
                             errors.append(self.translator.tr("filter.cannot_cast_int") % column_name)
                             return
-                    elif self.fields[column_name].get("data_type") in float_types:
+                    elif data_type in float_types:
                         try:
                             value = list(map(float, value)) if isinstance(value, list) else float(value)
                         except Exception:
@@ -605,6 +614,10 @@ class DatasetFeaturesProvider:
                     else:
                         field = column_name.replace('"', '""')
                         column_name = f'__J0."{field}"'
+
+                    if text_match and data_type not in text_types:
+                        # e.g. CAST(__J0."size" AS text) ILIKE '%6%'
+                        column_name = f'CAST({column_name} AS text)'
 
                     # add SQL fragment for filter
                     idx = len(params)
