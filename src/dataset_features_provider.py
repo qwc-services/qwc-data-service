@@ -573,7 +573,7 @@ class DatasetFeaturesProvider:
                         if op == "=":
                             op = "IS"
                         elif op == "!=":
-                            op = "IS NOT"
+                            op = "IS DISTINCT FROM"
                     elif op in ["IS", "IS NOT"]:
                         errors.append(self.translator.tr("filter.invalid_operator") % entry)
                         return
