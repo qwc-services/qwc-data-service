@@ -24,22 +24,30 @@ jobs:
     - name: Get version tag
       id: get_tag
       run: |
-        if [ ${{ endsWith(github.ref, '-lts') }} = true ]; then
-          echo "tag=latest-lts,latest-${GITHUB_REF:11:4}-lts,${GITHUB_REF:10}" >>$GITHUB_OUTPUT
-          echo "base_tag=latest-${GITHUB_REF:11:4}-lts" >>$GITHUB_OUTPUT
-        else
-          echo "tag=latest,${GITHUB_REF:10}" >>$GITHUB_OUTPUT
-          echo "base_tag=latest" >>$GITHUB_OUTPUT
+        if [ "${{ endsWith(github.ref, '-lts') }}" = true ]; then
+          echo "lts_suffix=-${GITHUB_REF:11:4}-lts" >>$GITHUB_OUTPUT
         fi
 
-    - name: Build and publish docker image
+    - name: Build and publish docker image (latest)
       uses: elgohr/Publish-Docker-Github-Action@v5
       env:
-        BASE_TAG: ${{ steps.get_tag.outputs.base_tag }}
-        UPDATE_DEPS: ${{ startsWith(steps.get_tag.outputs.tag, 'latest') }}
+        BASE_TAG: "latest${{ steps.get_tag.outputs.lts_suffix }}"
+        UPDATE_DEPS: true
       with:
         name: sourcepole/${{ github.event.repository.name }}
         username: ${{ secrets.DOCKER_HUB_USER }}
         password: ${{ secrets.DOCKER_HUB_PASSWORD }}
-        tags: "${{ steps.get_tag.outputs.tag }}"
+        tags: "latest${{ steps.get_tag.outputs.lts_suffix }}"
+        buildargs: BASE_TAG,UPDATE_DEPS
+
+    - name: Build and publish docker image (versioned)
+      uses: elgohr/Publish-Docker-Github-Action@v5
+      env:
+        BASE_TAG: "latest${{ steps.get_tag.outputs.lts_suffix }}"
+        UPDATE_DEPS: false
+      with:
+        name: sourcepole/${{ github.event.repository.name }}
+        username: ${{ secrets.DOCKER_HUB_USER }}
+        password: ${{ secrets.DOCKER_HUB_PASSWORD }}
+        tags: ${{ github.ref_name }}
         buildargs: BASE_TAG,UPDATE_DEPS
